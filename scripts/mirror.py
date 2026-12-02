@@ -18,7 +18,7 @@ def read(path):
 
 kind, data = read("/")
 page = data.decode()
-if kind != "text/html" or '<title>MeritGate' not in page or 'href="/staff"' not in page:
+if kind != "text/html" or 'id="headline"' not in page or 'id="mg-inside-programme"' not in page or 'EuroPolytech Academy' not in page:
     raise RuntimeError("Published MeritGate landing page unavailable")
 pattern = r"""(?<=["' (])/(?:media/[0-9a-f-]{36}|films/[\w.-]+|video-thumbnails/[\w-]+\.jpg|[\w-]+\.webp)(?=["' ),])"""
 paths = sorted(set(re.findall(pattern, page)))

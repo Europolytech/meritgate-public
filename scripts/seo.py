@@ -89,7 +89,7 @@ def head(path, title, description, image, alt, label):
     return "\n".join(tags) + f'<script type="application/ld+json">{data}</script>'
 
 
-PHOTO_DESCRIPTIONS = {'00059b25504653144290ea9e36477afb1c2cd64e2056fb61862ae5749d8c0e84.png': 'Academy reception desk with a wall-mounted screen and classroom signage', 'd4b0a0af08f02b02f368234a7221ea13089f994d624d270c835bb06185599194.png': 'Classroom with individual writing chairs facing the teaching desk', '0295d3fa0e9a11945a8254c453b63765cfd886ef8de499f45d8bea2ba38e082e.png': 'Classroom sign beside the glass-panelled entrance at the Maia campus'}
+PHOTO_DESCRIPTIONS = {'00059b25504653144290ea9e36477afb1c2cd64e2056fb61862ae5749d8c0e84.png': 'Academy reception desk with a wall-mounted screen and classroom signage', 'd4b0a0af08f02b02f368234a7221ea13089f994d624d270c835bb06185599194.png': 'Classroom with individual writing chairs facing the teaching desk', '0295d3fa0e9a11945a8254c453b63765cfd886ef8de499f45d8bea2ba38e082e.png': 'Leicester Square classroom sign beside the glass-panelled entrance'}
 
 
 def improve_image(match):
@@ -133,8 +133,6 @@ html = re.sub(r"<img\b[^>]*>", improve_image, index.read_text())
 first_video = re.search(r'data-youtube="([a-zA-Z0-9_-]{11})"', html)
 if first_video:
     html = html.replace('<a class="youtube-link" ', f'<a class="youtube-link" href="https://www.youtube.com/watch?v={first_video[1]}" ', 1)
-else:
-    html = html.replace('<a class="youtube-link" ', '<a class="youtube-link" href="#videos" ', 1)
 html = html.replace('<div class="mgw-rail" aria-label=', '<div class="mgw-rail" role="group" aria-label=')
 # The visible title and contributor together supply each film button's accessible name.
 html = re.sub(r'(<button[^>]*class="film-tile"[^>]*?) aria-label="[^"]*"', r'\1', html)
@@ -152,12 +150,9 @@ faqs = {plain(q): plain(a) for q,a in re.findall(r"<summary>(.*?)</summary>\s*<p
 def guide_links(exclude=""):
     return "<ul>" + "".join(f'<li><a href="/{slug}/">{escape(label)}</a></li>' for slug,label,*_ in GUIDES if slug != exclude) + "</ul>"
 
-home_title = "Porto Scholarship | British Level 3 Qualifications | MeritGate"
-home_desc = "Explore British Level 3 pathways, a merit-based scholarship for 2 months in Greater Porto and a live online option. Register your interest free with EuroPolytech Academy."
+home_title = "Study in Portugal with a Porto Scholarship | MeritGate"
+home_desc = "Explore a British vocational qualification pathway with live online classes and a merit-based scholarship opportunity for a two-month study experience in Greater Porto."
 html = re.sub(r"<title>.*?</title>|<meta name=\"description\"[^>]*>", "", html, count=2, flags=re.S)
-html = re.sub(r'<link rel="canonical"[^>]*>|<meta property="og:[^"]+"[^>]*>', "", html)
-if 'id="register-interest"' in html:
-    cta = BASE + "#register-interest"
 html = html.replace("</head>", head("",home_title,home_desc,image,alt,"MeritGate")+"</head>",1)
 html = html.replace('<div class="metric-grid">','<div class="metric-grid" data-nosnippet>') if 'class="test-note"' in html else html
 html = re.sub(r'(<p><strong>[^<]*</strong>[^<]*test figure</p>)',r'<div data-nosnippet>\1</div>',html)

@@ -133,6 +133,8 @@ html = re.sub(r"<img\b[^>]*>", improve_image, index.read_text())
 first_video = re.search(r'data-youtube="([a-zA-Z0-9_-]{11})"', html)
 if first_video:
     html = html.replace('<a class="youtube-link" ', f'<a class="youtube-link" href="https://www.youtube.com/watch?v={first_video[1]}" ', 1)
+else:
+    html = html.replace('<a class="youtube-link" ', '<a class="youtube-link" href="#videos" ', 1)
 html = html.replace('<div class="mgw-rail" aria-label=', '<div class="mgw-rail" role="group" aria-label=')
 # The visible title and contributor together supply each film button's accessible name.
 html = re.sub(r'(<button[^>]*class="film-tile"[^>]*?) aria-label="[^"]*"', r'\1', html)
